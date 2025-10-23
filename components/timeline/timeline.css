@@ -1,0 +1,432 @@
+/* components/timeline/timeline.css */
+.company-timeline {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 3rem 0 !important;
+}
+
+.company-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+}
+
+.timeline-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.timeline-badge {
+    display: inline-block;
+    background: var(--primary-red);
+    color: var(--white);
+    padding: 0.4rem 1.25rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+.timeline-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark-gray);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+}
+
+.timeline-subtitle {
+    font-size: 1rem;
+    color: var(--text-gray);
+    max-width: 450px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+.timeline-wrapper {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem 0;
+}
+
+.timeline-track {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-50%);
+}
+
+.timeline-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #e2e8f0;
+    border-radius: 1px;
+}
+
+.timeline-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: var(--primary-red);
+    border-radius: 1px;
+    transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeline-items {
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-item {
+    display: flex;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeline-item.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline-item:nth-child(odd) {
+    justify-content: flex-start;
+    padding-right: 50%;
+}
+
+.timeline-item:nth-child(even) {
+    justify-content: flex-end;
+    padding-left: 50%;
+}
+
+.timeline-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 
+        0 2px 12px rgba(0, 0, 0, 0.06),
+        0 1px 4px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--border-light);
+    position: relative;
+    max-width: 320px;
+    transition: all 0.25s ease;
+}
+
+.timeline-card::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 133px;
+    height: 1.5px;
+    background: var(--primary-red);
+    transition: all 0.25s ease;
+}
+
+.timeline-item:nth-child(odd) .timeline-card::before {
+    right: -133px;
+}
+
+.timeline-item:nth-child(even) .timeline-card::before {
+    left: -133px;
+}
+
+.timeline-card::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    background: var(--white);
+    border: 2px solid var(--primary-red);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.08);
+    transition: all 0.25s ease;
+}
+
+.timeline-item:nth-child(odd) .timeline-card::after {
+    right: -138px;
+}
+
+.timeline-item:nth-child(even) .timeline-card::after {
+    left: -138px;
+}
+
+.timeline-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.08),
+        0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.timeline-card:hover::before {
+    width: 143px;
+    background: #b71c1c;
+}
+
+.timeline-card:hover::after {
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 0 0 4px rgba(198, 40, 40, 0.12);
+}
+
+.timeline-year {
+    position: absolute;
+    top: -10px;
+    background: var(--primary-red);
+    color: var(--white);
+    padding: 0.3rem 1rem;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(198, 40, 40, 0.25);
+}
+
+.timeline-item:nth-child(odd) .timeline-year {
+    right: 1.5rem;
+}
+
+.timeline-item:nth-child(even) .timeline-year {
+    left: 1.5rem;
+}
+
+.timeline-content {
+    text-align: center;
+}
+
+.timeline-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 0.75rem;
+    background: rgba(198, 40, 40, 0.08);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.timeline-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--primary-red);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.timeline-card:hover .timeline-icon {
+    background: rgba(198, 40, 40, 0.12);
+    transform: scale(1.05);
+}
+
+.timeline-content h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--dark-gray);
+    margin-bottom: 0.5rem;
+}
+
+.timeline-content p {
+    color: var(--text-gray);
+    line-height: 1.5;
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+/* Анимационные задержки */
+.timeline-item:nth-child(1) { transition-delay: 0.1s; }
+.timeline-item:nth-child(2) { transition-delay: 0.15s; }
+.timeline-item:nth-child(3) { transition-delay: 0.2s; }
+.timeline-item:nth-child(4) { transition-delay: 0.25s; }
+.timeline-item:nth-child(5) { transition-delay: 0.3s; }
+
+/* Мобильная версия - все карточки по центру */
+@media (max-width: 992px) {
+    .timeline-track {
+        display: none; /* Убираем основную вертикальную линию */
+    }
+    
+    .timeline-item {
+        justify-content: center !important;
+        padding: 0 !important;
+        margin-bottom: 0; /* Убираем отступ между карточками */
+        position: relative;
+    }
+    
+    .timeline-card {
+        max-width: 400px;
+        width: 100%;
+        margin: 0 auto;
+    }
+    
+    /* Убираем все кругляшки и горизонтальные линии */
+    .timeline-card::before,
+    .timeline-card::after {
+        display: none;
+    }
+    
+    /* Убираем года с карточек */
+    .timeline-year {
+        display: none;
+    }
+    
+    /* Вертикальные соединительные линии между карточками с годами */
+    .timeline-item:not(:last-child)::after {
+        content: attr(data-year); /* Используем data-атрибут для года */
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 4rem;
+        background: var(--primary-red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.3rem 0;
+        white-space: nowrap;
+    }
+    
+    /* Стили для текста года на линии */
+    .timeline-item:not(:last-child)::after {
+        content: attr(data-year);
+        background: var(--primary-red);
+        color: var(--white);
+        border-radius: 0;
+        width: 60px; /* Ширина блока с годом */
+        height: 24px; /* Высота блока с годом */
+        line-height: 24px;
+        text-align: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-top: 1rem;
+        box-shadow: 0 2px 8px rgba(198, 40, 40, 0.25);
+    }
+    
+    /* Добавляем вертикальную линию под годом */
+    .timeline-item:not(:last-child)::before {
+        content: '';
+        position: absolute;
+        top: calc(100% + 24px + 0.5rem); /* Под блоком с годом */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: calc(4rem - 24px - 0.5rem); /* Оставшаяся высота линии */
+        background: var(--primary-red);
+    }
+    
+    /* Отступы между карточками */
+    .timeline-item {
+        margin-bottom: 4rem;
+    }
+}
+
+/* Адаптивность для меньших экранов */
+@media (max-width: 768px) {
+    .company-timeline {
+        padding: 2rem 0 !important;
+    }
+    
+    .timeline-title {
+        font-size: 1.75rem;
+    }
+    
+    .timeline-header {
+        margin-bottom: 2rem;
+    }
+    
+    .timeline-wrapper {
+        padding: 0.5rem 0;
+    }
+    
+    .timeline-item {
+        margin-bottom: 3.5rem;
+    }
+    
+    .timeline-card {
+        padding: 1.25rem;
+        max-width: 320px;
+    }
+    
+    .timeline-content h3 {
+        font-size: 1rem;
+    }
+    
+    .timeline-content p {
+        font-size: 0.8rem;
+    }
+    
+    /* Уменьшаем высоту линии на мобильных */
+    .timeline-item:not(:last-child)::before {
+        height: calc(3rem - 24px - 0.5rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .timeline-header {
+        margin-bottom: 1.5rem;
+    }
+    
+    .timeline-title {
+        font-size: 1.5rem;
+    }
+    
+    .timeline-subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .timeline-item {
+        margin-bottom: 3rem;
+    }
+    
+    .timeline-card {
+        padding: 1rem;
+        max-width: 280px;
+    }
+    
+    .timeline-icon {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 0.5rem;
+    }
+    
+    .timeline-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    /* Уменьшаем блок с годом на мобильных */
+    .timeline-item:not(:last-child)::after {
+        width: 50px;
+        height: 20px;
+        line-height: 20px;
+        font-size: 0.65rem;
+        margin-top: 0.8rem;
+    }
+    
+    /* Уменьшаем высоту линии на мобильных */
+    .timeline-item:not(:last-child)::before {
+        height: calc(2.5rem - 20px - 0.5rem);
+        top: calc(100% + 20px + 0.3rem);
+    }
+}
